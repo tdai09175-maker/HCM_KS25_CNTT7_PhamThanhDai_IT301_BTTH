@@ -12,6 +12,8 @@ def note(room, text):
 
 def peek_next(room):
     """Trả về mã thí sinh đứng đầu hàng chờ, không lấy ra. Hàng chờ rỗng: trả None."""
+    if not room.waiting:
+        return None
     return room.waiting[0]
 
 
@@ -20,11 +22,9 @@ def move_all_to_backup(room):
 
     Trả về list mã theo thứ tự hàng chờ; hàng chờ của phòng trở thành rỗng.
     """
-    queue = list(room.waiting)
     moved = []
-    while queue:
-        moved.append(queue.pop(0))
-    room.waiting.clear()
+    while room.waiting:
+        moved.append(room.waiting.popleft())
     return moved
 
 
